@@ -1,3 +1,7 @@
+# How to create a self-signed certificate
+
+# How to run Node.js applications to accept self-signed certificates
+
 # How to trust the certificate in order to test from the browser
 This is useful when you want to connect to the MCP server running on TLS with self-signed certificate using the Inspector.
 
