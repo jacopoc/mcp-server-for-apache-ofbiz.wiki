@@ -45,7 +45,7 @@ In order to run Node.js applications that accept self-signed certificates, use t
   "mcpServers": {
     "Apache OFBiz - Local (http)": {
       "command": "npx",
-      "args": ["mcp-remote", "https://localhost:3000/mcp"],
+      "args": ["-y", "mcp-remote", "https://localhost:3000/mcp"],
       "env": {
         "NODE_TLS_REJECT_UNAUTHORIZED": "0"
       }
