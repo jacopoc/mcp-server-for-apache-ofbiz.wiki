@@ -34,11 +34,15 @@ Add the paths to these two files to the MCP configuration file by setting the tw
 * `TLS_KEY_PATH`
 * `TLS_CERT_PATH`
 
+
 # How to run Node.js applications to accept self-signed certificates
 
 In order to run Node.js applications that accept self-signed certificates, use the setting `NODE_TLS_REJECT_UNAUTHORIZED=0` before the command `node` or `npx`. For instance, the MCP server and the Inspector can be run as follows, respectively:
 * `NODE_TLS_REJECT_UNAUTHORIZED=0 node ./build/server.js path_to_configuration_folder path_to_tools_folder`
 * `NODE_TLS_REJECT_UNAUTHORIZED=0 npx @modelcontextprotocol/inspector`
+
+
+
 
 ```
 {
@@ -55,22 +59,16 @@ In order to run Node.js applications that accept self-signed certificates, use t
 ```
 
 # How to trust the certificate in order to test from the browser
+
+The recommended way to force the browser accept the self-signed certificate is to import the certificate into your Operating System's trust store. 
+
+On macOS, certificates are imported and trusted via Keychain Access as follows.
+
+1. Open Keychain Access
+1. Select either System from the sidebar
+1. From the File menu, select Import Items and select your .crt certificate
+1. Open the certificate, expand the Trust section and set When using certificate to `Always Trust`  
+
 This is useful when you want to connect to the MCP server running on TLS with self-signed certificate using the Inspector.
 
-The recommended way to force the browser accept the self-signed certificate is to add it to the OS trust store.
-## Option 1
-Create a self-signed certificate with proper SANs.
-Must include subjectAltName, e.g.:
-```
-DNS:localhost
-IP:127.0.0.1
-```
-Import the certificate into the OS trust store: macOS: Keychain Access → System → Always Trust
 
-Restart Chrome
-## Option 2
-Execute:
-
-`mkcert localhost 127.0.0.1 ::1`
-
-then configure the server with the generated cert/key.
