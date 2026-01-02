@@ -40,6 +40,20 @@ In order to run Node.js applications that accept self-signed certificates, use t
 * `NODE_TLS_REJECT_UNAUTHORIZED=0 node ./build/server.js path_to_configuration_folder path_to_tools_folder`
 * `NODE_TLS_REJECT_UNAUTHORIZED=0 npx @modelcontextprotocol/inspector`
 
+```
+{
+  "mcpServers": {
+    "Apache OFBiz - Local (http)": {
+      "command": "npx",
+      "args": ["mcp-remote", "https://localhost:3000/mcp"],
+      "env": {
+        "NODE_TLS_REJECT_UNAUTHORIZED": "0"
+      }
+    }
+  }
+}
+```
+
 # How to trust the certificate in order to test from the browser
 This is useful when you want to connect to the MCP server running on TLS with self-signed certificate using the Inspector.
 
