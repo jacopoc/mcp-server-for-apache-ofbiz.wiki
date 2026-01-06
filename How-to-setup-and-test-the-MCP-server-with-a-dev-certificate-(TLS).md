@@ -37,11 +37,16 @@ Add the paths to these two files to the MCP configuration file by setting the tw
 
 # How to run Node.js applications that accept self-signed certificates
 
-In order to run Node.js applications that accept self-signed certificates, use the setting `NODE_TLS_REJECT_UNAUTHORIZED=0` before the command `node` or `npx`. For instance, the MCP server and the Inspector can be run as follows, respectively:
-* `NODE_TLS_REJECT_UNAUTHORIZED=0 node ./build/server.js path_to_configuration_folder path_to_tools_folder`
-* `NODE_TLS_REJECT_UNAUTHORIZED=0 npx @modelcontextprotocol/inspector`
+In order to run Node.js applications that accept self-signed certificates, use the setting `NODE_TLS_REJECT_UNAUTHORIZED=0` before the commands `node` or `npx`. 
 
-As regards testing the MCP server with the free version of Claude Desktop, add the following server configuration to its configuration file `~/Library/Application\ Support/Claude/claude_desktop_config.json`
+
+
+For instance, `NODE_TLS_REJECT_UNAUTHORIZED=0` should be used in the following cases:
+* in the command to run the MCP Inspector, when you wish to test an MCP server using a self-signed certificate in proxy mode, i.e., 
+```
+NODE_TLS_REJECT_UNAUTHORIZED=0 npx @modelcontextprotocol/inspector
+```
+* in the command to run the mcp-remote when the MCP server is using a self-signed certificate; if the mcp-remote is executed by Claude Desktop, add the following server configuration to its configuration file `~/Library/Application\ Support/Claude/claude_desktop_config.json`
 
 ```
 {
@@ -56,6 +61,10 @@ As regards testing the MCP server with the free version of Claude Desktop, add t
   }
 }
 ```
+* in the command to run the MCP server when OFBiz is using a self-signed certificate, i.e., 
+```
+NODE_TLS_REJECT_UNAUTHORIZED=0 node ./build/server.js path_to_configuration_folder path_to_tools_folder
+```   
 
 # How to trust a self-signed certificate in a browser
 
