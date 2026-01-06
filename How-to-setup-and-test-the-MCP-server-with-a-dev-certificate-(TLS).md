@@ -59,7 +59,7 @@ As regards testing the MCP server with the free version of Claude Desktop, add t
 
 # How to trust a self-signed certificate in a browser
 
-In order to connect to an MCP server running over TLS with a self-signed certificate using a browser — for instance, to test the MCP server with the Inspector using the ‘direct’ connection type — you need to make the browser accept your self-signed certificate.
+In order to use a browser to connect to an MCP server running over TLS with a self-signed certificate—for instance, to test the MCP server with the Inspector in ‘direct’ connection mode—you need to make the browser accept your self-signed certificate.
 
 The recommended way to do this is to import the certificate into your Operating System's trust store. 
 
@@ -67,8 +67,8 @@ On macOS, certificates are imported and trusted via Keychain Access as follows.
 
 1. Open Keychain Access
 1. Select System from the sidebar
-1. From the File menu, select Import Items and select your .crt certificate
-1. Open the certificate, expand the Trust section and set When using certificate to `Always Trust`  
+1. From the File menu, select ‘Import Items...’, then browse to your .crt certificate and click on 'Open'
+1. Double-click on the certificate, expand the 'Trust' section and set 'When using this certificate' to `Always Trust`  
 
 
 
