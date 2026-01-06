@@ -35,7 +35,7 @@ Add the paths to these two files to the MCP configuration file by setting the tw
 * `TLS_CERT_PATH`
 
 
-# How to run Node.js applications to accept self-signed certificates
+# How to run Node.js applications that accept self-signed certificates
 
 In order to run Node.js applications that accept self-signed certificates, use the setting `NODE_TLS_REJECT_UNAUTHORIZED=0` before the command `node` or `npx`. For instance, the MCP server and the Inspector can be run as follows, respectively:
 * `NODE_TLS_REJECT_UNAUTHORIZED=0 node ./build/server.js path_to_configuration_folder path_to_tools_folder`
