@@ -41,13 +41,12 @@ In order to run Node.js applications that accept self-signed certificates, use t
 * `NODE_TLS_REJECT_UNAUTHORIZED=0 node ./build/server.js path_to_configuration_folder path_to_tools_folder`
 * `NODE_TLS_REJECT_UNAUTHORIZED=0 npx @modelcontextprotocol/inspector`
 
-
-
+As regards testing the MCP server with the free version of Claude Desktop, add the following server configuration to its configuration file `~/Library/Application\ Support/Claude/claude_desktop_config.json`
 
 ```
 {
   "mcpServers": {
-    "Apache OFBiz - Local (http)": {
+    "Apache OFBiz mcp server": {
       "command": "npx",
       "args": ["-y", "mcp-remote", "https://localhost:3000/mcp"],
       "env": {
@@ -58,17 +57,19 @@ In order to run Node.js applications that accept self-signed certificates, use t
 }
 ```
 
-# How to trust the certificate in order to test from the browser
+# How to trust a self-signed certificate in a browser
 
-The recommended way to force the browser accept the self-signed certificate is to import the certificate into your Operating System's trust store. 
+In order to connect to an MCP server running over TLS with a self-signed certificate using a browser — for instance, to test the MCP server with the Inspector using the ‘direct’ connection type — you need to make the browser accept your self-signed certificate.
+
+The recommended way to do this is to import the certificate into your Operating System's trust store. 
 
 On macOS, certificates are imported and trusted via Keychain Access as follows.
 
 1. Open Keychain Access
-1. Select either System from the sidebar
+1. Select System from the sidebar
 1. From the File menu, select Import Items and select your .crt certificate
 1. Open the certificate, expand the Trust section and set When using certificate to `Always Trust`  
 
-This is useful when you want to connect to the MCP server running on TLS with self-signed certificate using the Inspector.
+
 
 
