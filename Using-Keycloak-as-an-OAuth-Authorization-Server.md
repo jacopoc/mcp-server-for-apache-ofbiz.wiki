@@ -14,8 +14,6 @@ The server that hosts the protected resources (APIs). It validates access tokens
 
 # Brief overview of the key roles in the context of our MCP platform
 
-In the context of our MCP server, the key roles are
-
 **AI Application**
 An application powered by AI (with access to LLMs).
 
