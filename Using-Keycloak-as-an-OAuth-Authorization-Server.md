@@ -1,4 +1,78 @@
-# Conceptual models
+# Brief overview of the key OAuth 2.0 roles
+
+**Resource Owner**
+The entity that owns the protected data. Usually the end user.
+
+**Client**
+The application that wants to access the resource on behalf of the resource owner.
+
+**Authorization Server**
+The server that authenticates the resource owner and issues access tokens to the client after successful authorization.
+
+**Resource Server**
+The server that hosts the protected resources (APIs). It validates access tokens and serves requests if the token is valid.
+
+# Brief overview of the key roles in the context of our MCP platform
+
+In the context of our MCP server, the key roles are
+
+**AI Application**
+
+**Downstream API Server**
+
+**Downstream API User**: the end user of the AI Application the Downstream API Server
+
+**Authorization Server**
+
+**MCP Server**
+
+# Mapping between MCP roles and OAuth roles
+
+|MCP Roles | OAuth Roles|
+|----------|------------|
+|Downstream API Server | Resource Server|
+|Downstream API User | Resource Owner|
+|AI Application | Client|
+|Authorization Server | Authorization Server|
+|MCP Server | Resource Server and Client (for token exchanges)|
+
+# Bonceptual model of Keycloak data setup
+## Entities
+
+**Client**
+A Client represents an application or service that relies on Keycloak for authentication and authorization.
+It defines how the application interacts with Keycloak (protocol, redirect URIs, credentials) and is the context in which client-specific roles and permissions are defined.
+Client is a generalization of the entities **OAuth Resource** and **OAuth Client**.
+
+**Client Scope**
+A Client Scope represents a reusable set of configuration elements that can be applied to one or more Clients.
+It defines which claims, roles, and protocol mappings are added to tokens issued for a client, enabling consistent authorization and token content across applications.
+
+**Role**
+A Role represents a named authorization concept that expresses permissions or responsibilities within a Client or at realm level.
+Roles can be assigned to Users directly or indirectly and are used to control access to protected resources.
+
+**User**
+A User represents an identity managed by Keycloak that can authenticate and interact with Clients.
+A User may be assigned roles and attributes that determine what actions they are allowed to perform within applications.
+
+**Mapper**
+A Mapper represents a configuration element that transforms or maps user data, roles, or other information into protocol-specific claims included in tokens.
+Mappers are executed in the context of Clients or Client Scopes to control how identity and authorization data are exposed to applications.
+
+## Relationships
+
+OAuth Resource **definition** for a Role
+
+User **participation** in a Role
+
+Mapper **execution** within a Client Scope
+
+Role **inclusion** within a Client Scope
+
+Client Scope as a **context** for OAuth Client
+
+# ER diagrams
 ## OAuth Resources
 <img width="421" height="143" alt="OAuth_Resources" src="https://github.com/user-attachments/assets/11f96e07-20ac-4d41-a886-74523622a2d1" />
 
