@@ -17,14 +17,19 @@ The server that hosts the protected resources (APIs). It validates access tokens
 In the context of our MCP server, the key roles are
 
 **AI Application**
+An application powered by AI (with access to LLMs).
 
 **Downstream API Server**
+The downstream server that provides the APIs. For example, Apache OFBiz.
 
-**Downstream API User**: the end user of the AI Application the Downstream API Server
+**Downstream API User**
+The end user of the AI Application and of the Downstream API Server.
 
 **Authorization Server**
+The server that provides Identity and Access Management (IAM) for the users of the AI Application and of the Downstream API Server.
 
 **MCP Server**
+The middleware that bridges the AI Application to the Downstream API Server.
 
 # Mapping between MCP roles and OAuth roles
 
@@ -36,7 +41,7 @@ In the context of our MCP server, the key roles are
 |Authorization Server | Authorization Server|
 |MCP Server | Resource Server and Client (for token exchanges)|
 
-# Bonceptual model of Keycloak data setup
+# Conceptual model of Keycloak data setup
 ## Entities
 
 **Client**
