@@ -107,12 +107,12 @@ Client Scope as a **context** for OAuth Client
   * Include the role defined by the Downstream API Server's Client (as OAuth Resource Server)
   * Add the required Mappers to be executed to include in the exchanged access token all the claims required for validation by the Downstream API Server
 
-# User creation
+## User creation
 * Create user(s)
   * Set credentials.
   * Specify user participation to all roles defined by the Clients that represent OAuth Resource Servers.
 
-# Realm Settings
+## Realm Settings
 * Fine tune the fields required for Users
 * Set the duration of sessions (for refresh tokens)
 * Set the duration of access tokens (for access tokens)
