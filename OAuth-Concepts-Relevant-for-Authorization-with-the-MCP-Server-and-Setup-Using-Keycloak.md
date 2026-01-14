@@ -12,7 +12,7 @@ The server that authenticates the resource owner and issues access tokens to the
 **Resource Server**
 The server that hosts the protected resources (APIs). It validates access tokens and serves requests if the token is valid.
 
-# Brief overview of the key roles in the context of our MCP platform
+# Brief overview of the key roles in the context of the MCP server
 
 **AI Application**
 An application powered by AI (with access to LLMs).
@@ -37,7 +37,8 @@ The middleware that bridges the AI Application to the Downstream API Server.
 |Downstream API User | Resource Owner|
 |AI Application | Client|
 |Authorization Server | Authorization Server|
-|MCP Server | Resource Server and Client (for token exchanges)|
+|MCP Server | Resource Server <br/>
+Client (for token exchanges)|
 
 # Conceptual model of Keycloak data setup
 ## Entities
@@ -45,7 +46,7 @@ The middleware that bridges the AI Application to the Downstream API Server.
 **Client**
 A Client represents an application or service that relies on Keycloak for authentication and authorization.
 It defines how the application interacts with Keycloak (protocol, redirect URIs, credentials) and is the context in which client-specific roles and permissions are defined.
-Client is a generalization of the entities **OAuth Resource** and **OAuth Client**.
+Client is a generalization of the entities **OAuth Resource Server** and **OAuth Client**.
 
 **Client Scope**
 A Client Scope represents a reusable set of configuration elements that can be applied to one or more Clients.
@@ -65,7 +66,7 @@ Mappers are executed in the context of Clients or Client Scopes to control how i
 
 ## Relationships
 
-OAuth Resource **definition** for a Role
+OAuth Resource Server **definition** for a Role
 
 User **participation** in a Role
 
