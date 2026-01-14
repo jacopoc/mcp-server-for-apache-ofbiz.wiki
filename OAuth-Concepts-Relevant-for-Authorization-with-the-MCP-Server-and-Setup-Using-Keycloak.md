@@ -90,3 +90,29 @@ Client Scope as a **context** for OAuth Client
 
 ### Complete diagram 
 <img width="825" height="541" alt="Keycloak_ER_Complete" src="https://github.com/user-attachments/assets/f2e34e96-27f4-4b45-bff7-6647efde1167" />
+
+# Checklist for a complete Keycloak configuration
+
+## Basic OAuth Setup
+* Create a new realm and switch to it
+* Create a new Client for the MCP Server TODO: client id for aud
+  * Define a role in it to complete the configuration of the MCP Server as an OAuth Resource Server
+* Create a new Client Scope that provides the context to MCP Clients (e.g. "mcp:call-tools") TODO: type
+  * Include the role defined by the MCP Server's Client (as OAuth Resource Server)
+
+## For Token Exchanges
+* Create a new Client for the Downstream API Server (e.g. Apache OFBiz) TODO: client id for aud
+  * Define a role in it to complete the configuration of the Downstream API Server as an OAuth Resource Server
+* Create a new Client Scope that provides the context to the MCP Server as an OAuth Client for token exchanges (e.g. "ofbiz:use-api") TODO: type
+  * Include the role defined by the Downstream API Server's Client (as OAuth Resource Server)
+  * Add the required Mappers to be executed to include in the exchanged access token all the claims required for validation by the Downstream API Server
+
+# User creation
+* Create user(s)
+  * Set credentials.
+  * Specify user participation to all roles defined by the Clients that represent OAuth Resource Servers.
+
+# Realm Settings
+* Fine tune the fields required for Users
+* Set the duration of sessions (for refresh tokens)
+* Set the duration of access tokens (for access tokens)
