@@ -77,16 +77,16 @@ Client Scope as a **context** for OAuth Client
 
 ## ER diagrams
 ### OAuth Resources
-<img width="421" height="143" alt="OAuth_Resources" src="https://github.com/user-attachments/assets/11f96e07-20ac-4d41-a886-74523622a2d1" />
+<img width="421" height="143" alt="OAuth_Resource_Servers" src="https://github.com/user-attachments/assets/e8560876-dd54-4246-8379-fa612d57749a" />
 
 ### OAuth Resource Owners
-<img width="425" height="143" alt="OAuth_Resource_Owners" src="https://github.com/user-attachments/assets/1fd9a3b8-783f-40ea-b263-27bcc9a23e7b" />
+<img width="425" height="143" alt="OAuth_Resource_Owners" src="https://github.com/user-attachments/assets/06511675-2c97-4719-b64b-d6e726bb3811" />
 
 ### OAuth Clients
-<img width="800" height="331" alt="OAuth_Clients" src="https://github.com/user-attachments/assets/82358884-ef2d-4033-aeec-9ebbe39bb5d1" />
+<img width="800" height="331" alt="OAuth_Clients" src="https://github.com/user-attachments/assets/0413c15d-3378-4bb2-a178-a4d9407d78ae" />
 
 ### OAuth Clients and Resources Generalization
-<img width="441" height="165" alt="OAuth_Clients_and_Resources_Generalization" src="https://github.com/user-attachments/assets/afaccc17-1256-42aa-98a2-26caf3aecb0c" />
+<img width="441" height="165" alt="OAuth_Clients_and_Resources_Generalization" src="https://github.com/user-attachments/assets/90b6f85b-f8ad-4f75-94ab-95ddc37106fb" />
 
 ### Complete diagram 
-<img width="825" height="541" alt="Keycloak_ER_Complete" src="https://github.com/user-attachments/assets/0221037b-636d-4795-af33-04f8461aee93" />
+<img width="825" height="541" alt="Keycloak_ER_Complete" src="https://github.com/user-attachments/assets/f2e34e96-27f4-4b45-bff7-6647efde1167" />
