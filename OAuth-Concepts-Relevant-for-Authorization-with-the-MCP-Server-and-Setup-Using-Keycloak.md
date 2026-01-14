@@ -76,7 +76,7 @@ Role **inclusion** within a Client Scope
 Client Scope as a **context** for OAuth Client
 
 ## ER diagrams
-### OAuth Resources
+### OAuth Resource Servers
 <img width="421" height="143" alt="OAuth_Resource_Servers" src="https://github.com/user-attachments/assets/e8560876-dd54-4246-8379-fa612d57749a" />
 
 ### OAuth Resource Owners
@@ -85,7 +85,7 @@ Client Scope as a **context** for OAuth Client
 ### OAuth Clients
 <img width="800" height="331" alt="OAuth_Clients" src="https://github.com/user-attachments/assets/0413c15d-3378-4bb2-a178-a4d9407d78ae" />
 
-### OAuth Clients and Resources Generalization
+### OAuth Clients and Resource Servers Generalization
 <img width="441" height="165" alt="OAuth_Clients_and_Resources_Generalization" src="https://github.com/user-attachments/assets/90b6f85b-f8ad-4f75-94ab-95ddc37106fb" />
 
 ### Complete diagram 
