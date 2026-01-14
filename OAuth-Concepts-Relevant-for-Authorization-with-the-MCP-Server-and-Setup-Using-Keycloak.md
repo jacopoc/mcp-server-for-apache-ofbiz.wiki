@@ -37,8 +37,7 @@ The middleware that bridges the AI Application to the Downstream API Server.
 |Downstream API User | Resource Owner|
 |AI Application | Client|
 |Authorization Server | Authorization Server|
-|MCP Server | Resource Server <br/>
-Client (for token exchanges)|
+|MCP Server | Resource Server <br/> Client (for token exchanges)|
 
 # Conceptual model of Keycloak data setup
 ## Entities
