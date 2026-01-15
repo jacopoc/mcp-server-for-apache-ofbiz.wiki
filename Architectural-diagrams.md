@@ -25,9 +25,14 @@ In this setup it is important to configure the MCP Server for TLS (TLS_CERT_PATH
 
 ***
 
-# Component Diagram of the MCP Server
+# Container Diagram of the MCP Server
 
 The Container diagram for the MCP server is trivial since the MCP Server system is made just by one container. 
+
+# Component Diagram of the MCP Server
+
+
+
 <img width="1161" height="862" alt="C4-component-3" src="https://github.com/user-attachments/assets/20573722-1c9b-40e5-9608-1c873d5f6321" />
 
 ***
