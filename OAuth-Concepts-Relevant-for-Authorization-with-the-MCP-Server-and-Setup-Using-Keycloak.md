@@ -95,10 +95,18 @@ Client Scope as a **context** for OAuth Client
 
 ## Basic OAuth Setup
 * Create a new realm and switch to it
-* Create a new Client for the MCP Server TODO: client id for aud
-  * Define a role in it to complete the configuration of the MCP Server as an OAuth Resource Server
-* Create a new Client Scope that provides the context to MCP Clients (e.g. "mcp:call-tools") TODO: type
-  * Include the role defined by the MCP Server's Client (as OAuth Resource Server)
+* Create a new Client for the MCP Server. Note down the client id (e.g. mcp-server) because you must set the MCP_SERVER_CLIENT_ID configuration parameter with this value (this value will be set as the "aud" claim in the access token and will be verified by the MCP server).
+  * Define a role in it (e.g. mcp-server-role) to complete the configuration of the MCP Server as an OAuth Resource Server
+* Create a new Client Scope that provides the context to MCP Clients (e.g. "mcp:call-tools")
+  * Enable the flag "Display on consent screen" (optional)
+  * Enable the flag "Include in token scope"
+  * Set the type to "Default"
+  * Configure a new mapper of type "Audience Resolve" (make sure the flag "Add to access token" is enabled)
+  * In the Scope tab, assign as a client role, the role defined by the MCP Server's Client (as OAuth Resource Server)
+* In Clients > Client registration
+  * edit the Allowed Registration Web Origin policy to allow browser based clients by Origin (or set it to * to allow all Origins). For example, this is required for Dynamic Client Registration by the MCP Inspector
+  * edit Allowed Client Scopes
+
 
 ## For Token Exchanges
 * Create a new Client for the Downstream API Server (e.g. Apache OFBiz) TODO: client id for aud
