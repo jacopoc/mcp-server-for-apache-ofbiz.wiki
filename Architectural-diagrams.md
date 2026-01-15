@@ -40,7 +40,7 @@ The Container diagram for the MCP server is trivial since the MCP Server system 
 
 ***
 
-# Container Diagrams of Claude Desktop
+# Container Diagrams for Claude Desktop
 <img width="1161" height="822" alt="C4-container-CD-1" src="https://github.com/user-attachments/assets/f7c06677-9fb2-40e2-9a12-6689cf3386d9" />
 
 ***
@@ -50,6 +50,9 @@ The Container diagram for the MCP server is trivial since the MCP Server system 
 ***
 
 # Container Diagrams of the MCP Inspector
+
+## MCP Inspector in Direct mode
+
 <img width="1161" height="822" alt="C4-container-IND-1" src="https://github.com/user-attachments/assets/8b54a3ea-0745-4406-9c91-0d316dbc5da5" />
 
 ***
@@ -57,6 +60,8 @@ The Container diagram for the MCP server is trivial since the MCP Server system 
 <img width="1161" height="822" alt="C4-container-IND-3" src="https://github.com/user-attachments/assets/b78844cd-768f-4626-aa8d-dd152bb2b1b9" />
 
 ***
+
+## MCP Inspector in Proxy mode
 
 <img width="1162" height="822" alt="C4-container-INP-1" src="https://github.com/user-attachments/assets/e3b54cf9-2aa3-49d9-a820-2a425918d065" />
 
