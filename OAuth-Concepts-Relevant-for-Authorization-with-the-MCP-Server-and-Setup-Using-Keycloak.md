@@ -117,7 +117,7 @@ Client Scope as a **context** for OAuth Client
 ## User creation
 * Create user(s)
   * Set credentials.
-  * Under Role Mapping, specify user participation to all roles defined by the Clients that represent OAuth Resource Servers.
+  * Under Role Mapping, assign to the user all Client Roles defined by the Clients that represent OAuth Resource Servers (e.g. mcp-server-role).
 
 ## Realm Settings
 * Fine tune the fields required for Users
