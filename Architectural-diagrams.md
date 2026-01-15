@@ -1,13 +1,15 @@
 Architectural diagrams according to the [C4](https://c4model.com/) model.
 
 # System Context Diagrams of the MCP Server
-The first setup is the simplest one, with no authentication: it can be used when the MCP server is not publicly accessible (for example when it is deployed in the user's pc) and the Downstream API System doesn't require authentication or an access token has already been issued to the user (BACKEND_API_AUTH, BACKEND_AUTH_TOKEN).
+## Setup with no authorization for MCP server access
+The first setup is the simplest one, with no authentication: it can be used when the MCP server is not publicly accessible (for example when it is deployed in the user's pc) and the Downstream API System either doesn't require authentication or an access token has already been issued to the user (refer to BACKEND_API_AUTH and BACKEND_AUTH_TOKEN configuration parameters).
 
-In this setup it is important to configure the MCP Server for DNS Rebinding protection (MCP_SERVER_DNS_REBINDING_PROTECTION_ALLOWED_HOSTS and MCP_SERVER_DNS_REBINDING_PROTECTION_ALLOWED_ORIGINS).
+In this setup it is important to configure the MCP Server for DNS Rebinding protection (refer to MCP_SERVER_DNS_REBINDING_PROTECTION_ALLOWED_HOSTS and MCP_SERVER_DNS_REBINDING_PROTECTION_ALLOWED_ORIGINS configuration parameters).
 
 <img width="1151" height="762" alt="C4-context-1" src="https://github.com/user-attachments/assets/fc8cee9a-61a0-4792-8ac3-a9f6190a2745" />
 
 ***
+## Setup with authorization for MCP server access
 
 This is a setup with authentication only on the side of the MCP Server. It can be used when the MCP server is publicly accessible (for example when it is deployed in a Cloud) and the Downstream Server doesn't require authentication or an access token has already been issued for it.
 
@@ -17,11 +19,15 @@ In this setup it is important to configure the MCP Server for TLS (TLS_CERT_PATH
 
 ***
 
+## Setup with authorization for MCP server access and token exchange for Downstream API access
+
 <img width="1151" height="762" alt="C4-context-3" src="https://github.com/user-attachments/assets/f144b4f5-98aa-48fb-bf9f-a7a3b7f2ce39" />
 
 ***
 
-# Container and Component Diagram of the MCP Server
+# Component Diagram of the MCP Server
+
+The Container diagram for the MCP server is trivial since the MCP Server system is made just by one container. 
 <img width="1161" height="862" alt="C4-component-3" src="https://github.com/user-attachments/assets/20573722-1c9b-40e5-9608-1c873d5f6321" />
 
 ***
