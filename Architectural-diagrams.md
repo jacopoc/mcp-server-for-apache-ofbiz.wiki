@@ -1,0 +1,22 @@
+Architectural diagrams according to the [C4](https://c4model.com/) model.
+
+# System Context Diagrams of the MCP Server
+<img width="1151" height="762" alt="C4-context-1" src="https://github.com/user-attachments/assets/fc8cee9a-61a0-4792-8ac3-a9f6190a2745" />
+<img width="1151" height="762" alt="C4-context-2" src="https://github.com/user-attachments/assets/cecda50b-eb4d-478a-b0d7-53d4cefa598e" />
+<img width="1151" height="762" alt="C4-context-3" src="https://github.com/user-attachments/assets/f144b4f5-98aa-48fb-bf9f-a7a3b7f2ce39" />
+
+# Container and Component Diagram of the MCP Server
+<img width="1161" height="862" alt="C4-component-3" src="https://github.com/user-attachments/assets/20573722-1c9b-40e5-9608-1c873d5f6321" />
+
+# Container Diagrams of Claude Desktop
+<img width="1161" height="822" alt="C4-container-CD-1" src="https://github.com/user-attachments/assets/f7c06677-9fb2-40e2-9a12-6689cf3386d9" />
+<img width="1162" height="822" alt="C4-container-CD-3" src="https://github.com/user-attachments/assets/9d5f8f3a-253e-4515-9378-0a040f5cfdea" />
+
+# Container Diagrams of the MCP Inspector
+<img width="1161" height="822" alt="C4-container-IND-1" src="https://github.com/user-attachments/assets/8b54a3ea-0745-4406-9c91-0d316dbc5da5" />
+<img width="1161" height="822" alt="C4-container-IND-3" src="https://github.com/user-attachments/assets/b78844cd-768f-4626-aa8d-dd152bb2b1b9" />
+<img width="1162" height="822" alt="C4-container-INP-1" src="https://github.com/user-attachments/assets/e3b54cf9-2aa3-49d9-a820-2a425918d065" />
+<img width="1162" height="822" alt="C4-container-INP-3" src="https://github.com/user-attachments/assets/a2a1247f-0b84-48f6-a0b9-47aee8c03585" />
+
+# Code Module Dependencies
+<img width="911" height="561" alt="Module_Dependencies" src="https://github.com/user-attachments/assets/a567c1e8-b1b5-41a2-9be0-9d9211b95720" />
