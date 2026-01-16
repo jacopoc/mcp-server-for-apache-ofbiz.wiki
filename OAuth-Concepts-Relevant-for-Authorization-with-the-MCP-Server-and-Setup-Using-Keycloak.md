@@ -97,7 +97,7 @@ Client Scope as a **context** for OAuth Client
 * Create a new realm and switch to it
 * Create a new Client for the MCP Server. Note down the client id (e.g. mcp-server) because you must set the MCP_SERVER_CLIENT_ID configuration parameter with this value (this value will be set as the "aud" claim in the access token and will be verified by the MCP server).
   * Define a role in it (e.g. mcp-server-role) to complete the configuration of the MCP Server as an OAuth Resource Server
-* Create a new Client Scope that provides the context to MCP Clients (e.g. "mcp:call-tools")
+* Create a new Client Scope (e.g. "mcp:call-tools") that provides the context to MCP Clients (such as the ones in MCP Inspector, mcp-remote, Claude, etc...)
   * Enable the flag "Display on consent screen" (optional)
   * Enable the flag "Include in token scope"
   * Set the type to "Default"
