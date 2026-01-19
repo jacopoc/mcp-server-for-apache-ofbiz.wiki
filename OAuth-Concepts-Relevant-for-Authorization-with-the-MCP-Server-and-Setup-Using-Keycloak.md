@@ -108,11 +108,21 @@ Client Scope as a **context** for OAuth Client
   * delete the Trusted Host policy if you wish to allow DCR from all host clients
 
 ## For Token Exchanges
-* Create a new Client for the Downstream API Server (e.g. Apache OFBiz) TODO: client id for aud
-  * Define a role in it to complete the configuration of the Downstream API Server as an OAuth Resource Server
-* Create a new Client Scope that provides the context to the MCP Server as an OAuth Client for token exchanges (e.g. "ofbiz:use-api") TODO: type
-  * Include the role defined by the Downstream API Server's Client (as OAuth Resource Server)
+* Create a new Client for the Downstream API Server. Note down the client id (e.g. apache-ofbiz-api) because you must set the BACKEND_API_AUDIENCE configuration parameter with this value (this value will be set as the "aud" claim in the access token for the Downstream API Server that will verify it).
+  * There is no need to set any Authentication flow for this client as it represents only an OAuth Resource Server.
+  * Define a role in it (e.g. apache-ofbiz-api-role) to complete the configuration of the Downstream API Server as an OAuth Resource Server
+* Create a new Client Scope (e.g. "ofbiz:use-api") that provides the context to the MCP Server as an OAuth Client for token exchanges
+  * You can leave the type as None
+  * Make sure that the flag "Include in token scope" is enabled; in this way the Client Scope Name (e.g. "ofbiz:use-api") will be set as a scope in the token; you must set this value in the TOKEN_EXCHANGE_SCOPE parameter setting
+  * In the Scope tab, assign as a client role, the role defined by the Downstream API Server's Client (as OAuth Resource Server)
   * Add the required Mappers to be executed to include in the exchanged access token all the claims required for validation by the Downstream API Server
+    * the mapper "audience resolve" is required to add, in the "aud" claim of the token, the Client id of the Downstream API Server
+    * you can add mappers of type "User Attribute" to map custom user attributes to token claims as required by the Downstream API Server (e.g. for Apache OFBiz, User Attribute: username ; Token Claim Name: userLoginId)
+* Edit the Client of the MCP Server (e.g. mcp-server) to configure the settings needed to act as an OAuth Client capable of requesting token exchanges
+  * Enable the "Client authentication" flag to set the confidential access for the client (this is required to enable the the Standard Token Exchange)
+  * Select the "Authentication flow" for Standard Token Exchange
+  * Under the "Credentials" tab, generate a Client Secret and set in the MCP_SERVER_CLIENT_SECRET parameter
+  * Under the "Client scopes" tab, add as "Optional" the newly created Client Scope (e.g. "ofbiz:use-api") that provides the context to the MCP Server as an OAuth Client for token exchanges
 
 ## User creation
 * Create user(s)
