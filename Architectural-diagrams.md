@@ -72,6 +72,6 @@ The Container diagram for the MCP server is trivial since the MCP Server system 
 ***
 
 # Code Module Dependencies
-<img width="911" height="561" alt="Module_Dependencies" src="https://github.com/user-attachments/assets/a567c1e8-b1b5-41a2-9be0-9d9211b95720" />
+<img width="911" height="721" alt="Module-Dependencies" src="https://github.com/user-attachments/assets/7ef81f6b-6e4c-4421-92e2-e7fc909a5988" />
 
 ***
