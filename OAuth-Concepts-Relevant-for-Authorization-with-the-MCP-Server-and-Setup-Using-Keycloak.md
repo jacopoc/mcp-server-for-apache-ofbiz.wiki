@@ -94,7 +94,8 @@ Client Scope as a **context** for OAuth Client
 # Checklist for a complete Keycloak configuration
 
 ## Basic OAuth Setup
-* Create a new realm and switch to it
+* Create a new realm and switch to it (e.g. OFBiz)
+* In config.json of the MCP Server, set the AUTHZ_SERVER_BASE_URL parameter to match the URL of the Keycloak realm (e.g. http://localhost:8081/realms/OFBiz if Keycloak runs locally on http port 8081)
 * Create a new Client for the MCP Server. Note down the client id (e.g. mcp-server) because you must set the MCP_SERVER_CLIENT_ID configuration parameter with this value (this value will be set as the "aud" claim in the access token and will be verified by the MCP server).
   * Define a role in it (e.g. mcp-server-role) to complete the configuration of the MCP Server as an OAuth Resource Server
 * Create a new Client Scope (e.g. "mcp:call-tools") that provides the context to MCP Clients (such as the ones in MCP Inspector, mcp-remote, Claude, etc...)
@@ -111,6 +112,9 @@ Client Scope as a **context** for OAuth Client
 * Create a new Client for the Downstream API Server. Note down the client id (e.g. apache-ofbiz-api) because you must set the BACKEND_API_AUDIENCE configuration parameter with this value (this value will be set as the "aud" claim in the access token for the Downstream API Server that will verify it).
   * There is no need to set any Authentication flow for this client as it represents only an OAuth Resource Server.
   * Define a role in it (e.g. apache-ofbiz-api-role) to complete the configuration of the Downstream API Server as an OAuth Resource Server
+* Configure the Downstream API Server to use Keycloak for the token verification. In case of Apache OFBiz as the Downstream API Server, add to the Apache OFBiz's security.properties configuration file the following settings:
+  * security.token.issuer equal to the value set in AUTHZ_SERVER_BASE_URL (e.g., security.token.issuer=http://localhost:8081/realms/OFBiz)
+  * security.token.audience equal to the value set in BACKEND_API_AUDIENCE (e.g., security.token.audience=apache-ofbiz-api)
 * Create a new Client Scope (e.g. "ofbiz:use-api") that provides the context to the MCP Server as an OAuth Client for token exchanges
   * You can leave the type as None
   * Make sure that the flag "Include in token scope" is enabled; in this way the Client Scope Name (e.g. "ofbiz:use-api") will be set as a scope in the token; you must set this value in the TOKEN_EXCHANGE_SCOPE parameter setting
