@@ -112,7 +112,7 @@ Client Scope as a **context** for OAuth Client
 * Create a new Client for the Downstream API Server. Note down the client id (e.g. apache-ofbiz-api) because you must set the BACKEND_API_AUDIENCE configuration parameter with this value (this value will be set as the "aud" claim in the access token for the Downstream API Server that will verify it).
   * There is no need to set any Authentication flow for this client as it represents only an OAuth Resource Server.
   * Define a role in it (e.g. apache-ofbiz-api-role) to complete the configuration of the Downstream API Server as an OAuth Resource Server
-* Configure the Downstream API Server to use Keycloak for the token verification. In case of Apache OFBiz as the Downstream API Server, add to the Apache OFBiz's security.properties configuration file the following settings:
+* Configure the Downstream API Server to use Keycloak for token verification. In case of Apache OFBiz as the Downstream API Server, add to the Apache OFBiz's security.properties configuration file the following settings:
   * security.token.issuer equal to the value set in AUTHZ_SERVER_BASE_URL (e.g., security.token.issuer=http://localhost:8081/realms/OFBiz)
   * security.token.audience equal to the value set in BACKEND_API_AUDIENCE (e.g., security.token.audience=apache-ofbiz-api)
 * Create a new Client Scope (e.g. "ofbiz:use-api") that provides the context to the MCP Server as an OAuth Client for token exchanges
