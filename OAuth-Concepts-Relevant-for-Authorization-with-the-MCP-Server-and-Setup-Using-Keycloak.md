@@ -104,9 +104,9 @@ Client Scope as a **context** for OAuth Client
   * Set the type to "Default"
   * Configure a new mapper of type "Audience Resolve" (make sure the flag "Add to access token" is enabled)
   * In the Scope tab, assign as a client role, the role defined by the MCP Server's Client (as OAuth Resource Server)
-* In Clients > Client registration
-  * edit the Allowed Registration Web Origin policy to allow browser based clients by Origin (or set it to * to allow all Origins). For example, this is required for Dynamic Client Registration (DCR) by the MCP Inspector
+* In order to allow Dynamic Client Registration (DCR), go to Clients > Client registration
   * delete the Trusted Host policy if you wish to allow DCR from all host clients
+  * edit the Allowed Registration Web Origin policy to allow DCR from browser-based clients by Origin (or set it to * to allow all Origins). For example, this is required for DCR by the MCP Inspector
 
 ## For Token Exchanges
 * Create a new Client for the Downstream API Server. Note down the client id (e.g. apache-ofbiz-api) because you must set the BACKEND_API_AUDIENCE configuration parameter with this value (this value will be set as the "aud" claim in the access token for the Downstream API Server that will verify it).
