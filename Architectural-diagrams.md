@@ -71,6 +71,20 @@ The Container diagram for the MCP server is trivial since the MCP Server system 
 
 ***
 
+# Dynamic Diagrams
+
+<img width="591" height="382" alt="MCP-diagrams-Dynamic-phase-1" src="https://github.com/user-attachments/assets/76f55612-7291-4181-8f84-9dd4591716c1" />
+
+***
+
+<img width="591" height="391" alt="MCP-diagrams-Dynamic-Phase-2" src="https://github.com/user-attachments/assets/da50bf55-fbea-475d-81c6-c740ad401a19" />
+
+***
+
+<img width="591" height="381" alt="MCP-diagrams-Dynamic-Phase-3" src="https://github.com/user-attachments/assets/4802360f-426b-4edb-9964-cd2b7e5ccb33" />
+
+***
+
 # Code Module Dependencies
 <img width="911" height="721" alt="Module-Dependencies" src="https://github.com/user-attachments/assets/7ef81f6b-6e4c-4421-92e2-e7fc909a5988" />
 
