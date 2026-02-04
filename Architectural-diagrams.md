@@ -1,4 +1,4 @@
-Architectural diagrams according to the [C4](https://c4model.com/) model.
+This page contains architectural diagrams as specified by the [C4](https://c4model.com/) model.
 
 The C4 model is a framework for visualizing the architecture of software systems in a clear and structured way. It provides a hierarchical set of diagrams that describe a system at multiple levels of abstraction, making it easier for both technical and non-technical stakeholders to understand. The model focuses on four levels:
 * Context Diagram – Shows the system’s interactions with users, external systems, and the environment.
@@ -7,6 +7,23 @@ The C4 model is a framework for visualizing the architecture of software systems
 * Code (or Class) Diagram – Provides a detailed view of the implementation, showing classes, interfaces, and relationships.
 
 It also supports dynamic (communication) diagrams to illustrate how elements interact at runtime, helping teams understand both structure and behavior clearly.
+
+For this project, the following diagrams are provided in this page:
+* three system context diagrams
+  * [architecture for a system setup with open access to the MCP server](#setup-with-no-authorization-for-mcp-server-access)
+  * [architecture for a system setup with restricted access to the MCP server](#setup-with-authorization-for-mcp-server-access)
+  * [architecture for a system setup with restricted access to the MCP server and to the Downstream API](#setup-with-authorization-for-mcp-server-access-and-token-exchange-for-downstream-api-access)
+* seven container diagrams
+  * one [container diagram of the MCP server](#container-diagram-of-the-mcp-server)
+  * two [container diagrams of Claude Desktop](#container-diagrams-for-claude-desktop), one for open access to the MCP server and one for restricted access to the MCP server 
+  * four container diagrams of the MCP Inspector, two for [Direct mode](#mcp-inspector-in-direct-mode) (open and restricted access), and two for [Proxy mode](#mcp-inspector-in-proxy-mode) (open and restricted access)
+* one component diagram
+  * the [component diagram of the MCP server](#component-diagram-of-the-mcp-server)
+* three [dynamic diagrams](#dynamic-diagrams) 
+  * one describing how the AI application gets an access token for the MCP server with restricted access by means of OAuth Authorization Code Flow
+  * one describing how the MCP server gets an access token for the Downstream API system with restricted access by means of OAuth Token Exchange
+  * one describing how the Downstream User gets the response from the AI Application     
+* one [code diagram](#code-module-dependencies), describing the module dependencies within the MCP server
 
 # System Context Diagrams of the MCP Server
 ## Setup with no authorization for MCP server access
@@ -42,7 +59,6 @@ The Container diagram for the MCP server is trivial since the MCP Server system 
 ***
 
 # Component Diagram of the MCP Server
-
 
 <img width="1161" height="862" alt="C4-component-3" src="https://github.com/user-attachments/assets/20573722-1c9b-40e5-9608-1c873d5f6321" />
 
