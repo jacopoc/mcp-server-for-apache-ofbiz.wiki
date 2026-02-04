@@ -1,5 +1,13 @@
 Architectural diagrams according to the [C4](https://c4model.com/) model.
 
+The C4 model is a framework for visualizing the architecture of software systems in a clear and structured way. It provides a hierarchical set of diagrams that describe a system at multiple levels of abstraction, making it easier for both technical and non-technical stakeholders to understand. The model focuses on four levels:
+* Context Diagram – Shows the system’s interactions with users, external systems, and the environment.
+* Container Diagram – Breaks the system into containers (applications, services, databases), highlighting responsibilities and technology choices.
+* Component Diagram – Details the internal components of each container and how they collaborate.
+* Code (or Class) Diagram – Provides a detailed view of the implementation, showing classes, interfaces, and relationships.
+
+It also supports dynamic (communication) diagrams to illustrate how elements interact at runtime, helping teams understand both structure and behavior clearly.
+
 # System Context Diagrams of the MCP Server
 ## Setup with no authorization for MCP server access
 The first setup is the simplest one, with no authentication: it can be used when the MCP server is not publicly accessible (for example when it is deployed in the user's pc) and the Downstream API System either doesn't require authentication or an access token has already been issued to the user (refer to BACKEND_API_AUTH and BACKEND_AUTH_TOKEN configuration parameters).
