@@ -10,6 +10,10 @@ Move into the newly created folder
 ```sh
 cd my_tools
 ```
+and create the folder that will contain the source files
+```sh
+mkdir src
+```
 Using a text editor, create the `tsconfig.json` file to configure the TypeScript compilation. The following template is provided as a ready to use sample that you can customize to fit your needs
 ```json
 {
