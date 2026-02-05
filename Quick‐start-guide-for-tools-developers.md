@@ -167,13 +167,21 @@ Create a configuration folder
 ```sh
 mkdir config
 ```
-Create and edit a ```config.json``` file in it. Note that the ```config``` folder can be placed anywhere, since its path is specified as a command line argument when the MCP server is executed.
+Note that the ```config``` folder can be placed anywhere, since its path is specified as a command line argument when the MCP server is executed. In this example, the ```config``` folder has been created inside of the main tools folder ```my_tools```.
 
-You can use the [config.json](https://github.com/jacopoc/mcp-server-for-apache-ofbiz/blob/main/examples/config/config.json) under the examples folder of the MCP server project as template
+Inside it, create and edit a ```config.json``` file. 
 
-With the default configuration provided by the sample ```config.json``` file, the MCP server will run with open access and the tool will connect to one of the demo instances hosted by the Apache OFBiz project. Since the OFBiz demo instance restricts access to its API, an access token is required. For simplicity, the following [script](https://github.com/jacopoc/mcp-server-for-apache-ofbiz/blob/main/examples/update_token.sh) can be used to get a new token.
+You can use the [config.json](https://github.com/jacopoc/mcp-server-for-apache-ofbiz/blob/main/examples/config/config.json) file under the ```examples/config``` folder of the MCP server project as a template.
 
-For more details on the configuration options, refer to the [README](https://github.com/jacopoc/mcp-server-for-apache-ofbiz/blob/main/README.md) file.
+With the default configuration provided by the sample ```config.json``` file, the MCP server will run with open access and the tool will connect to one of the demo instances hosted by the Apache OFBiz project. Since the OFBiz demo instance restricts access to its API, a downstream access token is required. For simplicity, the following [script](https://github.com/jacopoc/mcp-server-for-apache-ofbiz/blob/main/examples/update_token.sh) can be used to get a new token. Place the script inside the folder containing the ```config``` folder, in our case inside of ```my_tools```. You can run the script with the command
+
+```sh
+./update_token.sh admin ofbiz
+```
+
+where admin and ofbiz are the default user and password of the demo OFBiz instance. The script retrieves a token for OFBiz and stores it in the ```config.json``` file.
+
+For more details on the available configuration options, refer to the [README](https://github.com/jacopoc/mcp-server-for-apache-ofbiz/blob/main/README.md) file.
 
 Once the ```config.json``` file is ready, and the tools have been compiled, you can build and run the MCP server
 
@@ -189,3 +197,9 @@ You can then use the MCP Inspector to test your tools
 ```sh
 npx @modelcontextprotocol/inspector
 ```
+
+##  Additional resources
+
+* [Architectural diagrams](https://github.com/jacopoc/mcp-server-for-apache-ofbiz/wiki/Architectural-diagrams)
+* [How to setup and test the MCP server with a dev certificate (TLS)](https://github.com/jacopoc/mcp-server-for-apache-ofbiz/wiki/How-to-setup-and-test-the-MCP-server-with-a-dev-certificate-(TLS))
+* [OAuth Concepts Relevant for Authorization with the MCP Server and Setup Using Keycloak](https://github.com/jacopoc/mcp-server-for-apache-ofbiz/wiki/OAuth-Concepts-Relevant-for-Authorization-with-the-MCP-Server-and-Setup-Using-Keycloak)
