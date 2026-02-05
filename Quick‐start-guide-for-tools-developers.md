@@ -163,3 +163,18 @@ return {
 
 
 ##  Testing of the tools
+Create a configuration folder
+```sh
+mkdir config
+```
+Create and edit a config.json file in it.
+
+Use the [config.json](https://github.com/jacopoc/mcp-server-for-apache-ofbiz/blob/main/examples/config/config.json) under the examples folder of the MCP server project as template
+
+```sh
+> git clone https://github.com/jacopoc/mcp-server-for-apache-ofbiz.git mcp-server
+> cd mcp-server
+mcp-server> npm install
+mcp-server> npm run build
+mcp-server> node build/server.js ~/my_tools/config ~/my_tools/build
+```
