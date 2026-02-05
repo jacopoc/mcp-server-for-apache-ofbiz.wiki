@@ -1,4 +1,4 @@
-The MCP server for Apache OFBiz is mainly intended as a platform to run custom tools that invoke remote services exposed through API endpoints. In this guide we will describe how to implement tools in TypeScript. The only requirement is to have Node.js installed in your system.  
+The MCP server for Apache OFBiz is a platform to run custom tools that invoke remote services exposed through API endpoints. In this guide we will describe how to implement tools in TypeScript. The only requirement is to have Node.js installed in your system.  
 
 ## Setup of the tools project folder 
 
@@ -76,7 +76,90 @@ npm run clean
 npm run build
 ```
 
-
 ## Implementation of the tools
+The location of the tool files, ```./src``` in our example, is specified as a command line argument when the MCP server is run. The MCP server reads all the tools definitions contained in the folder's files.
+
+The easiest way to define tools is to create one file per tool.
+
+In this guide we will reference the sample tool definition file [findProductById.ts](https://github.com/jacopoc/mcp-server-for-apache-ofbiz/blob/main/examples/tools/findProductById.ts), available under the ```./examples/tools```folder of the MCP server project.
+
+The tool receives a product id string as input and performs a remote call to an OFBiz API to fetch product's information, that is provided as output. 
+
+The file's import statements are
+
+```TypeScript
+import { z } from 'zod';
+import type express from 'express';
+import type { ServerConfig, ToolDefinition } from 'mcp-server-for-apache-ofbiz/config';
+```
+
+In particular, ```zod``` is used to specify the input and output schema of the tool. 
+
+The MCP server loads only the default function contained in each tool file. In the case of one file per tool, the function should take as input a parameter of type ```ServerConfig``` and should return an object of type ```ToolDefinition```, both imported from the MCP server package. Alternatively, the return type can be a list of ```ToolDefinition``` objects, one for each tool.
+
+```TypeScript
+export default function (serverConfig: ServerConfig): ToolDefinition {
+```
+
+```ToolDefinition``` contains three fields
+* ```name``` - the name of the tool 
+* ```metadata``` - an object containing
+  * ```title``` and ```description```, whose content is used to inform the Larga Language Model (LLM) about the purpose of the tool; the more accurate and complete the information is, the better the LLM will be able to decide whether to call the tool      
+  * ```inputSchema``` and ```outputSchema```, which define and describe the input and output parameters of the tool; the parameters' descriptions are also informative for the LLM and have to be defined with care      
+* ```handler```, which defines the function that is actually executed when the tool is invoked.
+
+Within the ```handler```, the server configuration options can be accessed through the ```serverConfig``` object. For example, the base url of the downstream API system is retrieved by means of the ```BACKEND_API_BASE``` parameter
+
+```TypeScript
+const idParam = { idToFind: id };
+const inParams = encodeURIComponent(JSON.stringify(idParam));
+const backendUrl = `${serverConfig.BACKEND_API_BASE}/rest/services/findProductById?inParams=${inParams}`;
+```
+
+If the access to the downstream API system is restricted, the downstream token can be retrieved and set in the request header as follows
+
+```TypeScript
+if ((request as any).authInfo?.downstreamToken) {
+  requestOptions.headers['Authorization'] = `Bearer ${(request as any).authInfo.downstreamToken}`;
+}
+```
+
+For more information on how to setup OAuth authorization, refer to the OAuth/Keycloak concepts [guide](https://github.com/jacopoc/mcp-server-for-apache-ofbiz/wiki/OAuth-Concepts-Relevant-for-Authorization-with-the-MCP-Server-and-Setup-Using-Keycloak).
+
+The following code snippet shows how to return a successful response from the tool, in which the information, returned by the API call, is structured according to the output schema defined for the tool 
+
+```TypeScript 
+const structuredContent = {
+  productId: responseData.data.product.productId || '',
+  productName: responseData.data.product.productName || '',
+  internalName: responseData.data.product.internalName || '',
+  description: responseData.data.product.description || '',
+  productTypeId: responseData.data.product.productTypeId || ''
+};
+return {
+  content: [
+    {
+      type: 'text',
+      text: JSON.stringify(structuredContent)
+    }
+  ],
+  structuredContent: structuredContent
+};
+```
+
+The following code snippet shows how to return an error
+
+```TypeScript 
+return {
+  content: [
+    {
+      type: 'text',
+      text: `Error finding product: ${error instanceof Error ? error.message : 'Unknown error'}`
+    }
+  ],
+  isError: true
+};
+``` 
+
 
 ##  Testing of the tools
