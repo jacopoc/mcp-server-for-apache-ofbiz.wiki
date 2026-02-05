@@ -184,3 +184,8 @@ mcp-server> npm install
 mcp-server> npm run build
 mcp-server> node build/server.js ~/my_tools/config ~/my_tools/build
 ```
+
+You can then use the MCP Inspector to test your tools
+```sh
+npx @modelcontextprotocol/inspector
+```
