@@ -33,7 +33,7 @@ Using a text editor, create the `tsconfig.json` file to configure the TypeScript
   "exclude": ["node_modules"]
 }
 ```
-Moreover, create the `package.json` file for the Typescript project. The following template is provided as a ready to use sample that you can customize to fit your needs.
+Moreover, create the `package.json` file for the project. The following template is provided as a ready to use sample that you can customize to fit your needs.
 ```json
 {
   "name": "my_tools",
@@ -63,7 +63,7 @@ Note that, according to the sample files above, the TypeScript files in the ```.
 
 There are no mandatory runtime dependencies. However, we have included ```zod``` because it is commonly used for the definition of tools metadata.
 
-Among the dev dependencies, that are required only because we are implementing the tools in TypeScript and not directly in JavaScript, there is the MCP server package ```mcp-server-for-apache-ofbiz```. You can edit the associated url in order to implement your tools using a specific release of the MCP server, e.g., ```github:jacopoc/mcp-server-for-apache-ofbiz#v1.6.0```.
+Among the dev dependencies, that are required only because we are implementing the tools in TypeScript and not directly in JavaScript, there is the MCP server package ```mcp-server-for-apache-ofbiz```. You can edit the associated url in order to implement your tools using a specific release of the MCP server, e.g., ```github:jacopoc/mcp-server-for-apache-ofbiz#v1.7.0```.
 
 As usual, dependencies can be installed by running the command
 ```sh
@@ -95,11 +95,13 @@ import type { ServerConfig, ToolDefinition } from 'mcp-server-for-apache-ofbiz/c
 
 In particular, ```zod``` is used to specify the input and output schema of the tool. 
 
-The MCP server loads only the default function contained in each tool file. In the case of one file per tool, the function should take as input a parameter of type ```ServerConfig``` and should return an object of type ```ToolDefinition```, both imported from the MCP server package. Alternatively, the return type can be a list of ```ToolDefinition``` objects, one for each tool.
+The MCP server loads only the default function contained in each tool file. In the case of one file per tool, the function should take as input a parameter of type ```ServerConfig``` and should return an object of type ```ToolDefinition```, both imported from the MCP server package.
 
 ```TypeScript
 export default function (serverConfig: ServerConfig): ToolDefinition {
 ```
+
+Alternatively, the return type can be a list of ```ToolDefinition``` objects, one for each tool.
 
 ```ToolDefinition``` contains three fields
 * ```name``` - the name of the tool 
@@ -126,7 +128,7 @@ if ((request as any).authInfo?.downstreamToken) {
 
 For more information on how to setup OAuth authorization, refer to the OAuth/Keycloak concepts [guide](https://github.com/jacopoc/mcp-server-for-apache-ofbiz/wiki/OAuth-Concepts-Relevant-for-Authorization-with-the-MCP-Server-and-Setup-Using-Keycloak).
 
-The following code snippet shows how to return a successful response from the tool, in which the information, returned by the API call, is structured according to the output schema defined for the tool 
+The following code snippet shows how to return a successful response from the tool. The information returned by the API call is structured according to the output schema defined for the tool 
 
 ```TypeScript 
 const structuredContent = {
@@ -169,9 +171,7 @@ mkdir config
 ```
 Note that the ```config``` folder can be placed anywhere, since its path is specified as a command line argument when the MCP server is executed. In this example, the ```config``` folder has been created inside of the main tools folder ```my_tools```.
 
-Inside it, create and edit a ```config.json``` file. 
-
-You can use the [config.json](https://github.com/jacopoc/mcp-server-for-apache-ofbiz/blob/main/examples/config/config.json) file under the ```examples/config``` folder of the MCP server project as a template.
+Inside it, create and edit a ```config.json``` file. You can use the [config.json](https://github.com/jacopoc/mcp-server-for-apache-ofbiz/blob/main/examples/config/config.json) file under the ```examples/config``` folder of the MCP server project as a template.
 
 With the default configuration provided by the sample ```config.json``` file, the MCP server will run with open access and the tool will connect to one of the demo instances hosted by the Apache OFBiz project. Since the OFBiz demo instance restricts access to its API, a downstream access token is required. For simplicity, the following [script](https://github.com/jacopoc/mcp-server-for-apache-ofbiz/blob/main/examples/update_token.sh) can be used to get a new token. Place the script inside the folder containing the ```config``` folder, in our case inside of ```my_tools```. You can run the script with the command
 
@@ -190,7 +190,7 @@ Once the ```config.json``` file is ready, and the tools have been compiled, you 
 > cd mcp-server
 mcp-server> npm install
 mcp-server> npm run build
-mcp-server> node build/server.js ~/my_tools/config ~/my_tools/build
+mcp-server> node build/server.js PATH_TO/my_tools/config PATH_TO/my_tools/build
 ```
 
 You can then use the MCP Inspector to test your tools
