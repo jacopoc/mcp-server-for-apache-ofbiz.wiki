@@ -124,7 +124,7 @@ Client Scope as a **context** for OAuth Client
     * you can add mappers of type "User Attribute" to map custom user attributes to token claims as required by the Downstream API Server (e.g. for Apache OFBiz, User Attribute: username ; Token Claim Name: userLoginId)
 * Edit the Client of the MCP Server (e.g. mcp-server) to configure the settings needed to act as an OAuth Client capable of requesting token exchanges
   * Enable the "Client authentication" flag to set the confidential access for the client (this is required to enable the the Standard Token Exchange)
-  * Select the "Authentication flow" for Standard Token Exchange
+  * Under "Authentication flow", select "Standard Token Exchange"
   * Under the "Credentials" tab, generate a Client Secret and set in the MCP_SERVER_CLIENT_SECRET parameter
   * Under the "Client scopes" tab, add as "Optional" the newly created Client Scope (e.g. "ofbiz:use-api") that provides the context to the MCP Server as an OAuth Client for token exchanges
 
