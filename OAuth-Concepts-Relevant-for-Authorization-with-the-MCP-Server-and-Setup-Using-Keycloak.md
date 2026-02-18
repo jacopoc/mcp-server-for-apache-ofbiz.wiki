@@ -119,7 +119,7 @@ Client Scope as a **context** for OAuth Client
   * You can leave the type as None
   * Make sure that the flag "Include in token scope" is enabled; in this way the Client Scope Name (e.g. "ofbiz:use-api") will be set as a scope in the token; you must set this value in the TOKEN_EXCHANGE_SCOPE parameter setting
   * In the Scope tab, assign as a client role, the role defined by the Downstream API Server's Client (as OAuth Resource Server)
-  * Add the required Mappers to be executed to include in the exchanged access token all the claims required for validation by the Downstream API Server
+  * Configure the required mappers to be executed so that the exchanged access token contains all claims needed for validation by the Downstream API Server
     * the mapper "audience resolve" is required to add, in the "aud" claim of the token, the Client id of the Downstream API Server
     * you can add mappers of type "User Attribute" to map custom user attributes to token claims as required by the Downstream API Server (e.g. for Apache OFBiz, User Attribute: username ; Token Claim Name: userLoginId)
 * Edit the Client of the MCP Server (e.g. mcp-server) to configure the settings needed to act as an OAuth Client capable of requesting token exchanges
