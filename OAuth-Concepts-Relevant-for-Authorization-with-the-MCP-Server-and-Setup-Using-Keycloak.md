@@ -133,7 +133,13 @@ Client Scope as a **context** for OAuth Client
   * Set credentials.
   * Under Role Mapping, assign to the user all Client Roles defined by the Clients that represent OAuth Resource Servers (e.g. mcp-server-role and, in case of token exchange, apache-ofbiz-api-role).
 
-## Realm Settings
-* Fine tune the fields required for Users
-* Set the duration of sessions (for refresh tokens)
-* Set the duration of access tokens (for access tokens)
+## Realm and Miscellaneous Settings
+* Go to Realm settings > User profile
+  * Fine tune the information that users must provide
+* Go to Realm settings > Sessions
+  * Set the duration of SSO Sessions (for refresh tokens)
+  * Set the duration of Offline Sessions (for offline access refresh tokens)
+* Go to Realm settings > Tokens
+  * Set the Access Token Lifespan (for access tokens)
+* Go to Clients and select the Client that represents the MCP Server, then select Advanced
+  * Set the Access Token Lifespan (for exchanged refresh tokens)
