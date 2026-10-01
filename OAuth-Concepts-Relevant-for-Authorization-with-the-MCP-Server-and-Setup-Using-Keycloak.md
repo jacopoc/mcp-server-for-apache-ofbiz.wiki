@@ -94,24 +94,28 @@ Client Scope as a **context** for OAuth Client
 # Checklist for a complete Keycloak configuration
 
 ## Basic OAuth Setup
-* Create a new realm and switch to it (e.g. OFBiz)
-* In config.json of the MCP Server, set the AUTHZ_SERVER_BASE_URL parameter to match the URL of the Keycloak realm (e.g. http://localhost:8081/realms/OFBiz if Keycloak runs locally on http port 8081)
-* Create a new Client for the MCP Server. Note down the client id (e.g. mcp-server) because you must set the MCP_SERVER_CLIENT_ID configuration parameter with this value (this value will be set as the "aud" claim in the access token and will be verified by the MCP server).
-  * Define a role in it (e.g. mcp-server-role) to complete the configuration of the MCP Server as an OAuth Resource Server
-* Create a new Client Scope (e.g. "mcp:call-tools") that provides the context to MCP Clients (such as the ones in MCP Inspector, mcp-remote, Claude, etc...)
-  * Enable the flag "Display on consent screen" (optional)
-  * Enable the flag "Include in token scope"
-  * Set the type to "Default"
-  * Configure a new mapper of type "Audience Resolve" (make sure the flag "Add to access token" is enabled)
-  * In the Scope tab, assign as a client role, the role defined by the MCP Server's Client (as OAuth Resource Server)
-* In order to allow Dynamic Client Registration (DCR), go to Clients > Client registration
-  * delete the Trusted Host policy if you wish to allow DCR from all host clients
-  * edit the Allowed Registration Web Origin policy to allow DCR from browser-based clients by Origin (or set it to * to allow all Origins). For example, this is required for DCR by the MCP Inspector
+* In Keycloak:
+  * Create a new realm  (e.g., OFBiz) and switch to it.
+  * Create a new Client for the MCP Server. Note down the client ID (e.g., mcp-server), as you will need to set the MCP server’s MCP_SERVER_CLIENT_ID configuration parameter to this value. This value will be set as the aud claim in the access token and verified by the MCP server.
+    * Define a role in it (e.g., mcp-server-role) to complete the configuration of the MCP Server as an OAuth Resource Server.
+  * Create a new Client Scope (e.g., "mcp:call-tools") that provides the context to MCP Clients (such as the ones in MCP Inspector, mcp-remote, Claude, etc...).
+    * Enable the flag "Display on consent screen" (optional).
+    * Enable the flag "Include in token scope".
+    * Set the type to "Default".
+    * Configure a new mapper of type "Audience Resolve" (make sure the flag "Add to access token" is enabled).
+    * In the Scope tab, assign as a client role, the role defined by the MCP Server's Client (as OAuth Resource Server).
+  * In order to allow Dynamic Client Registration (DCR), go to Clients > Client registration and
+    * delete the Trusted Host policy if you wish to allow DCR from all host clients,
+    * edit the Allowed Registration Web Origin policy to allow DCR from browser-based clients by Origin (or set it to * to allow all Origins). For example, this is required for DCR by the MCP Inspector.
+* In the MCP server’s config.json:
+  * Set the MCP_SERVER_BASE_URL parameter to match the URL of the MCP server (e.g., http://localhost:3000/mcp).
+  * Set the AUTHZ_SERVER_BASE_URL parameter to match the URL of the Keycloak realm (e.g. http://localhost:8081/realms/OFBiz if Keycloak runs locally on http port 8081).
+  * Set the MCP_SERVER_CLIENT_ID parameter to the Keycloak MCP client id (e.g., mcp-server).
 
 ## For Token Exchanges
 * Create a new Client for the Downstream API Server. Note down the client id (e.g. apache-ofbiz-api) because you must set the BACKEND_API_AUDIENCE configuration parameter with this value (this value will be set as the "aud" claim in the access token for the Downstream API Server that will verify it).
   * There is no need to set any Authentication flow for this client as it represents only an OAuth Resource Server.
-  * Define a role in it (e.g. apache-ofbiz-api-role) to complete the configuration of the Downstream API Server as an OAuth Resource Server
+  * Define a role in it (e.g. apache-ofbiz-api-role) to complete the configuration of the Downstream API Server as an OAuth Resource Server.
 * Configure the Downstream API Server to use Keycloak for token verification. In case of Apache OFBiz as the Downstream API Server, add to the Apache OFBiz's security.properties configuration file the following settings:
   * security.token.issuer equal to the value set in AUTHZ_SERVER_BASE_URL (e.g., security.token.issuer=http://localhost:8081/realms/OFBiz)
   * security.token.audience equal to the value set in BACKEND_API_AUDIENCE (e.g., security.token.audience=apache-ofbiz-api)
